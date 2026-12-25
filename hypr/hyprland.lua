@@ -33,7 +33,7 @@ hl.monitor({
 ---------------------
 
 local terminal    = "alacritty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu        = "wofi --show drun"
 
 
@@ -49,7 +49,8 @@ end)
 
 -- GTK dark theme (runs on startup and config reload)
 hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')
-hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3"')
+hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3-dark"')
+hl.exec_cmd('gsettings set org.gnome.desktop.interface icon-theme "Papirus-Dark"')
 
 
 -------------------------------
@@ -194,6 +195,7 @@ hl.bind(mainMod .. " + Return",    hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + d",         hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(terminal .. " -e yazi"))
 hl.bind(mainMod .. " + Print",     hl.dsp.exec_cmd('grim -g "$(slurp)"'))
 
 hl.bind(mainMod .. " + SHIFT + q", hl.dsp.window.close())

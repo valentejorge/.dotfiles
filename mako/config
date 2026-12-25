@@ -1,0 +1,15 @@
+# Mako notification daemon (Gruvbox Dark Hard)
+font=Hack Nerd Font 10
+background-color=#282828
+text-color=#ebdbb2
+border-color=#83a598
+border-size=2
+border-radius=5
+padding=10
+margin=10
+default-timeout=5000
+max-visible=5
+
+[urgency=high]
+border-color=#fb4934
+default-timeout=0

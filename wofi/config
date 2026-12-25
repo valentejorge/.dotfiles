@@ -1,0 +1,5 @@
+show_icons = true
+allow_markup = true
+lines = 10
+width = 600
+location = center
