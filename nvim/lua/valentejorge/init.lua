@@ -1,4 +1,3 @@
-require("valentejorge.set")
 require("valentejorge.remap")
-require("valentejorge.gruvbox")
-
+require("valentejorge.set")
+require("valentejorge.lazy")

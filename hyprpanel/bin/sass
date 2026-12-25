@@ -1,0 +1,27 @@
+#!/bin/sh
+# Dart Sass 2.x compatibility wrapper for HyprPanel's SCSS stylesheets.
+# HyprPanel uses legacy global transparentize() and darken() functions removed in Dart Sass 2.0.
+
+compat_header='@use "sass:color";
+@function transparentize($c, $a) { @return color.adjust($c, $alpha: -$a); }
+@function fade-out($c, $a) { @return color.adjust($c, $alpha: -$a); }
+@function opacify($c, $a) { @return color.adjust($c, $alpha: $a); }
+@function fade-in($c, $a) { @return color.adjust($c, $alpha: $a); }
+@function darken($c, $a) { @return color.adjust($c, $lightness: -$a, $space: hsl); }
+@function lighten($c, $a) { @return color.adjust($c, $lightness: $a, $space: hsl); }
+'
+
+for arg in "$@"; do
+    case "$arg" in
+        /tmp/hyprpanel/*.scss)
+            if [ -f "$arg" ] && ! head -n 1 "$arg" | grep -q '^@use "sass:color";'; then
+                tmp_file="${arg}.compat.$$"
+                printf '%s\n' "$compat_header" > "$tmp_file"
+                cat "$arg" >> "$tmp_file"
+                mv "$tmp_file" "$arg"
+            fi
+            ;;
+    esac
+done
+
+exec /usr/bin/sass "$@"
